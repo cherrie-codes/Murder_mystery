@@ -1,0 +1,71 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --spotlight-x: 50%;
+    --spotlight-y: 45%;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #07070a;
+    color: #cbd5e1;
+  }
+}
+
+/* Deep obsidian board grid & subtle tactile texture */
+.obsidian-board-surface {
+  background-color: #07070a;
+  background-image:
+    radial-gradient(
+      900px circle at var(--spotlight-x) var(--spotlight-y),
+      rgba(22, 32, 56, 0.28),
+      rgba(13, 14, 20, 0.55) 45%,
+      rgba(7, 7, 10, 0.96) 100%
+    ),
+    linear-gradient(to right, rgba(248, 250, 252, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(248, 250, 252, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 48px 48px, 48px 48px;
+}
+
+/* Fine dark film grain overlay using inline SVG turbulence */
+.obsidian-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.055'/%3E%3C/svg%3E");
+}
+
+/* Subtle vignette around viewport edges */
+.obsidian-vignette {
+  background: radial-gradient(
+    ellipse at center,
+    transparent 52%,
+    rgba(7, 7, 10, 0.55) 82%,
+    rgba(3, 3, 5, 0.9) 100%
+  );
+}
+
+/* Sleek scrollbar for inspector drawer */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0d0e14;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(220, 38, 38, 0.45);
+}
